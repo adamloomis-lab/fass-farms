@@ -155,12 +155,12 @@ export default function Footer() {
           <span className="text-label-sm uppercase tracking-[0.14em] text-muted">
             Website by{' '}
             <a
-              href="https://adamloomis.online"
+              href="https://adamloomismarketing.com"
               target="_blank"
               rel="noopener noreferrer"
               className="text-on-surface-variant transition-colors hover:text-gold-dark"
             >
-              AdamLoomis.online
+              Adam Loomis Marketing
             </a>
           </span>
         </div>

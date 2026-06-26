@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--SEO_HEAD-->
+    <title>Fass Farms LLC | Down Home Beef & A & E Feeds — Syracuse, NE</title>
+    <meta
+      name="description"
+      content="Fass Farms LLC of Syracuse, Nebraska — home of Down Home Beef (grass-fed, dry-aged beef by the quarter, half & whole) and A & E Feeds (ADM feed dealer & custom livestock nutrition). Family-owned since 2013." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#f6f1e6" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet" />
+    <!-- Gate scroll-reveal styles on JS so no-JS visitors see all content. -->
+    <script>
+      document.documentElement.classList.add('reveal-ready')
+    </script>
+  </head>
+  <body>
+    <!-- Hidden static forms so Netlify detects them (and their fields) at build time.
+         The live React forms post to these names. -->
+    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <select name="subject">
+        <option>Order Beef</option>
+        <option>Request Feed Pricing</option>
+        <option>General Question</option>
+      </select>
+      <textarea name="message"></textarea>
+    </form>
+    <form name="beef-notify" netlify netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+    </form>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

@@ -26,7 +26,7 @@ export default function Terms() {
 
       <h2>Intellectual Property</h2>
       <p>
-        All content on this site — including text, logos, and images — is the property of
+        All content on this site, including text, logos, and images, is the property of
         {' '}{company.name} or its partners and may not be reproduced without permission.
       </p>
 

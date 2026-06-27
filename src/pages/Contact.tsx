@@ -71,7 +71,7 @@ export default function Contact() {
             Get in Touch
           </h1>
           <p className="rise rise-3 mx-auto mt-5 max-w-2xl text-body-lg text-white/85">
-            Order beef, request feed pricing, or ask a question — we'll respond as quickly as we can.
+            Order beef, request feed pricing, or ask a question. We'll respond as quickly as we can.
           </p>
         </div>
       </section>

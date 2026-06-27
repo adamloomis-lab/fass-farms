@@ -10,7 +10,7 @@ export default function OurStory() {
       <PageHero
         eyebrow="Our Story"
         title="From our pasture to your plate"
-        intro="Family-owned and operated by Amanda and Eric Fass, along with trusted local partners — near Syracuse, Nebraska."
+        intro="Family-owned and operated by Amanda and Eric Fass, along with trusted local partners, near Syracuse, Nebraska."
         photo="/images/farm-4842.jpg"
       />
 
@@ -25,19 +25,19 @@ export default function OurStory() {
             />
             <div className="mt-6 space-y-5 text-body-lg text-on-surface-variant">
               <p>
-                Our story is one of determination and hope — plain and simple. Eric and I started a
+                Our story is one of determination and hope, plain and simple. Eric and I started a
                 direct-to-consumer beef business in 2013 because we wanted other families to have the
                 same access to nutritionally dense, high-quality, healthy food we were raising right
                 here on our farm and ranch.
               </p>
               <p>
-                We wanted others to know where their food was coming from — and to be a part of that
+                We wanted others to know where their food was coming from, and to be a part of that
                 experience. That was the year we started Fass Farms Premium Beef, and we've never
                 looked back.
               </p>
               <p className="text-body-md">
                 Before everything changed, Eric was our local Fire Chief. We've always been deeply
-                involved in our community — through our church, school and community events, and the
+                involved in our community, through our church, school and community events, and the
                 organizations we love. We've always liked being able to give back somehow, and to
                 educate along the way.
               </p>
@@ -64,20 +64,20 @@ export default function OurStory() {
             <div className="mt-6 space-y-5 text-body-md text-on-surface-variant">
               <p>
                 Eric suffered a severe traumatic brain injury from a fall, and later complete upper
-                respiratory failure — leaving him permanently disabled and requiring full-time care.
+                respiratory failure, leaving him permanently disabled and requiring full-time care.
                 Parts of him died that day. A lot of him will never be the same, and recovery will be
                 forever ongoing.
               </p>
               <p>
                 Do we walk away from what we worked so hard to build, and were so passionate about?
                 Considering even more change felt impossible. But this journey down a new road has
-                made us more resilient — and we have never, for one minute, given up hope that better
+                made us more resilient, and we have never, for one minute, given up hope that better
                 days are ahead.
               </p>
               <p>
                 Through it all, we've formed new relationships, partnered with{' '}
-                <strong className="text-ink">Argo Cattle</strong>, and rebranded Fass Farms — where it
-                all started — into <strong className="text-ink">Down Home Beef</strong>. We've become
+                <strong className="text-ink">Argo Cattle</strong>, and rebranded Fass Farms, where it
+                all started, into <strong className="text-ink">Down Home Beef</strong>. We've become
                 a multi-family farm raising some of the highest-quality wholesome beef in Southeast
                 Nebraska. God is good. Our faith is strong.
               </p>
@@ -88,7 +88,7 @@ export default function OurStory() {
                 "{amandaQuote.text}"
               </blockquote>
               <figcaption className="mt-4 text-label-lg uppercase tracking-[0.16em] text-gold-dark">
-                — {amandaQuote.attribution}
+                {amandaQuote.attribution}
               </figcaption>
             </figure>
           </div>
@@ -116,7 +116,7 @@ export default function OurStory() {
               </span>
               <h3 className="mt-3 font-display text-headline-sm text-ink">{brands.beef.name}</h3>
               <p className="mt-3 text-body-md text-on-surface-variant">
-                Grass-fed, grain-finished, dry-aged beef sold directly to families since 2013 —
+                Grass-fed, grain-finished, dry-aged beef sold directly to families since 2013,
                 processed locally at MK Meats in Unadilla, NE, and raised alongside our partners at
                 Argo Cattle.
               </p>
@@ -131,7 +131,7 @@ export default function OurStory() {
               <h3 className="mt-3 font-display text-headline-sm text-ink">{brands.feed.name}</h3>
               <p className="mt-3 text-body-md text-on-surface-variant">
                 Distributing ADM feed products and custom nutrition to livestock producers across
-                Nebraska — built on listening first and putting relationships before sales.
+                Nebraska, built on listening first and putting relationships before sales.
               </p>
               <div className="mt-6">
                 <Button href={brands.feed.path} variant="field">Visit A &amp; E Feeds</Button>

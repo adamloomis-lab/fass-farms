@@ -14,7 +14,7 @@ export default function Feed() {
       <PageHero
         eyebrow="A & E Feeds LLC"
         title="Feed you can trust, results you can see"
-        intro="At A & E Feeds, we believe feed is more than nutrition — it's the fuel of a legacy. We're your local ADM dealer, building partnerships where your success is the measure of ours."
+        intro="At A & E Feeds, we believe feed is more than nutrition. It's the fuel of a legacy. We're your local ADM dealer, building partnerships where your success is the measure of ours."
         video="/videos/feed.mp4"
         poster="/images/poster-feed.jpg"
       >
@@ -30,7 +30,7 @@ export default function Feed() {
 
       <BrandLockup
         logo={brands.feed.logo}
-        alt="A & E Feeds LLC — Syracuse, NE"
+        alt="A & E Feeds LLC, Syracuse, NE"
         tagline={brands.feed.tagline}
         maxH="max-h-24"
       />
@@ -49,7 +49,7 @@ export default function Feed() {
             />
             <p className="mt-6 text-body-lg text-on-surface-variant">
               A &amp; E Feeds is a family-owned, faith-driven business focused on results, not just
-              sales. We pair ADM's proven product lines with hands-on local support — so your
+              sales. We pair ADM's proven product lines with hands-on local support, so your
               livestock get exactly what they need to thrive.
             </p>
             <p className="mt-4 text-body-md text-on-surface-variant">
@@ -99,8 +99,8 @@ export default function Feed() {
               title="Built around your herd, not a shelf"
             />
             <p className="mt-6 text-body-md text-on-surface-variant">
-              When you call us, you won't get a sales pitch. We'll listen first — to your challenges,
-              your herd goals, and your resources — then design a ration that delivers better gains,
+              When you call us, you won't get a sales pitch. We'll listen first, to your challenges,
+              your herd goals, and your resources, then design a ration that delivers better gains,
               healthier animals, and a stronger ROI.
             </p>
             <ul className="check-list mt-7 space-y-3 text-body-md text-on-surface">

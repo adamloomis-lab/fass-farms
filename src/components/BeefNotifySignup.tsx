@@ -54,7 +54,7 @@ export default function BeefNotifySignup() {
               </h2>
               <p className="mt-3 text-body-md text-on-surface-variant">
                 We'll send you a quick heads-up when our next batch of quarter, half, and whole shares
-                is ready to reserve. No spam, no subscription — just a friendly note from the farm.
+                is ready to reserve. No spam, no subscription. Just a friendly note from the farm.
               </p>
             </div>
 

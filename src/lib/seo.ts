@@ -153,7 +153,7 @@ export function getPageMeta(rawPath: string): PageMeta {
   switch (path) {
     case '/':
       return {
-        title: 'Fass Farms LLC | Down Home Beef & A & E Feeds — Syracuse, NE',
+        title: 'Fass Farms LLC | Down Home Beef & A & E Feeds, Syracuse, NE',
         description: `${company.shortBlurb} Family-owned in Syracuse, Nebraska since ${company.founded}.`,
         canonical: pageUrl('/'),
         ogImage,
@@ -161,16 +161,16 @@ export function getPageMeta(rawPath: string): PageMeta {
       }
     case '/our-story':
       return {
-        title: 'Our Story | Fass Farms — A Faith & Family Nebraska Farm',
+        title: 'Our Story | Fass Farms, A Faith & Family Nebraska Farm',
         description:
-          'From five mama cows in 2013 to a faith-driven, multi-family Nebraska operation — meet the family behind Down Home Beef and A & E Feeds.',
+          'From five mama cows in 2013 to a faith-driven, multi-family Nebraska operation. Meet the family behind Down Home Beef and A & E Feeds.',
         canonical: pageUrl('/our-story'),
         ogImage: abs('/images/farm-4842.jpg'),
         jsonLd: [farmSchema(), crumb('Our Story', '/our-story')],
       }
     case '/down-home-beef':
       return {
-        title: 'Down Home Beef | Grass-Fed, Dry-Aged Nebraska Beef — Quarter, Half & Whole',
+        title: 'Down Home Beef | Grass-Fed, Dry-Aged Nebraska Beef, Quarter, Half & Whole',
         description:
           'Source-verified, grass-fed, grain-finished, dry-aged beef by the quarter, half, or whole. Raised on our Southeast Nebraska family farm, processed locally at MK Meats. Pickup only.',
         canonical: pageUrl('/down-home-beef'),
@@ -179,25 +179,25 @@ export function getPageMeta(rawPath: string): PageMeta {
       }
     case '/feed':
       return {
-        title: 'A & E Feeds | ADM Feed Dealer & Custom Livestock Nutrition — Nebraska',
+        title: 'A & E Feeds | ADM Feed Dealer & Custom Livestock Nutrition, Nebraska',
         description:
-          'Your local ADM feed dealer in Southeast Nebraska. Custom rations and proven nutrition for cattle, swine, poultry, sheep, goats, show animals, and equine — relationships before sales.',
+          'Your local ADM feed dealer in Southeast Nebraska. Custom rations and proven nutrition for cattle, swine, poultry, sheep, goats, show animals, and equine. Relationships before sales.',
         canonical: pageUrl('/feed'),
         ogImage: abs('/images/feed-cattle.jpg'),
         jsonLd: [feedSchema(), crumb('A & E Feeds', '/feed')],
       }
     case '/feed-products':
       return {
-        title: 'Feed Products | A & E Feeds — ADM Cattle, Swine, Poultry & More',
+        title: 'Feed Products | A & E Feeds, ADM Cattle, Swine, Poultry & More',
         description:
-          'Browse our ADM feed product catalog — beef cattle, swine, poultry, sheep & goats, show animals, and equine — plus custom rations built around your herd.',
+          'Browse our ADM feed product catalog (beef cattle, swine, poultry, sheep & goats, show animals, and equine) plus custom rations built around your herd.',
         canonical: pageUrl('/feed-products'),
         ogImage: abs('/images/feed-materials.jpg'),
         jsonLd: [feedSchema(), crumb('Feed Products', '/feed-products')],
       }
     case '/faq':
       return {
-        title: 'FAQ | Down Home Beef & A & E Feeds — Fass Farms',
+        title: 'FAQ | Down Home Beef & A & E Feeds, Fass Farms',
         description:
           'Answers to common questions about reserving a beef share, pickup at MK Meats, freezer space, feed pricing, delivery, and our family farm.',
         canonical: pageUrl('/faq'),

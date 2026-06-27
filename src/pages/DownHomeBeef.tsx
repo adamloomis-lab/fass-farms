@@ -13,7 +13,7 @@ export default function DownHomeBeef() {
       <PageHero
         eyebrow="Down Home Beef"
         title="An experience and flavor you'll come back to every time"
-        intro="Grass-fed, Nebraska dry-aged beef you can trace right back to our pastures — sold by the quarter, half, or whole."
+        intro="Grass-fed, Nebraska dry-aged beef you can trace right back to our pastures, sold by the quarter, half, or whole."
         photo="/images/beef-steaks.jpg"
       >
         <Button href={beefShopUrl} variant="gold" external>
@@ -96,7 +96,7 @@ export default function DownHomeBeef() {
             ))}
           </div>
           <p className="mx-auto mt-10 max-w-2xl text-center text-body-md text-muted">
-            Pickup only — local pickup at MK Meats in Unadilla, NE (within roughly 40 miles of
+            Pickup only. Local pickup at MK Meats in Unadilla, NE (within roughly 40 miles of
             Lincoln &amp; Omaha). We don't ship beef yet, but we're working on it.
           </p>
         </div>
@@ -136,12 +136,12 @@ export default function DownHomeBeef() {
             <div className="mt-6 space-y-4 text-body-lg text-on-surface-variant">
               <p>
                 The sizzle of dry-aged steaks hitting the grill, mingling with laughter on a summer
-                evening. Juicy, rich flavor that makes every bite memorable — food that nourishes
+                evening. Juicy, rich flavor that makes every bite memorable. Food that nourishes
                 body and soul.
               </p>
               <p className="text-body-md">
                 In today's fast-paced world, meals often feel rushed and families drift apart. Down
-                Home Beef offers more than just beef — we offer a reason to slow down, gather around
+                Home Beef offers more than just beef. We offer a reason to slow down, gather around
                 the table, and cherish life's moments together.
               </p>
             </div>
@@ -152,7 +152,7 @@ export default function DownHomeBeef() {
               "{amandaQuote.text}"
             </blockquote>
             <figcaption className="mt-5 text-label-lg uppercase tracking-[0.16em] text-barn">
-              — {amandaQuote.attribution}
+              {amandaQuote.attribution}
             </figcaption>
           </figure>
         </div>
@@ -177,7 +177,7 @@ export default function DownHomeBeef() {
             Taste the difference. Live the story.
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-body-lg text-white/80">
-            Reserve your quarter, half, or whole today — raised right here in Southeast Nebraska.
+            Reserve your quarter, half, or whole today, raised right here in Southeast Nebraska.
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button href={beefShopUrl} variant="gold" external>

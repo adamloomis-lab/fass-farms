@@ -11,7 +11,7 @@ export default function Privacy() {
 
       <h2>Information We Collect</h2>
       <p>
-        When you submit our contact form, we collect the information you provide — such as your name,
+        When you submit our contact form, we collect the information you provide, such as your name,
         email address, phone number, the subject of your inquiry, and your message. We may also
         collect basic, non-identifying analytics about how visitors use our site.
       </p>

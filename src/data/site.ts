@@ -7,7 +7,7 @@ export const company = {
   shortBlurb:
     'A faith- and family-driven Nebraska farm raising premium beef and partnering with livestock producers on feed and nutrition.',
   mission:
-    "We strive to provide the best quality of care to our livestock, the environment, and its resources — while helping to feed the world, one family at a time, with a high-quality and healthy meat source.",
+    "We strive to provide the best quality of care to our livestock, the environment, and its resources, while helping to feed the world, one family at a time, with a high-quality and healthy meat source.",
   scripture: {
     text: 'Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.',
     ref: 'Joshua 1:9',
@@ -43,7 +43,7 @@ export const brands = {
     tagline: 'From Our Nebraska Farm to Your Family',
     subTagline: 'Only the Best, From Our Home to Yours.',
     blurb:
-      'Source-verified, grass-fed, grain-finished, dry-aged beef — sold by the quarter, half, or whole and processed locally at MK Meats in Unadilla, NE.',
+      'Source-verified, grass-fed, grain-finished, dry-aged beef, sold by the quarter, half, or whole and processed locally at MK Meats in Unadilla, NE.',
     cta: 'Shop Beef',
     hero: '/images/farm-6693.jpg',
   },
@@ -54,7 +54,7 @@ export const brands = {
     logo: '/images/logo-ae-feeds.png',
     tagline: 'Feed You Can Trust, Results You Can See',
     blurb:
-      'Your local ADM feed dealer — custom rations and proven nutrition for cattle, swine, poultry, sheep, goats, show animals, and equine.',
+      'Your local ADM feed dealer offering custom rations and proven nutrition for cattle, swine, poultry, sheep, goats, show animals, and equine.',
     cta: 'Explore Feed',
     hero: '/images/feed-in-hands.webp',
   },
@@ -67,7 +67,7 @@ export const beefShares = [
     name: 'Quarter Beef',
     freezer: '~4 cubic feet of freezer space',
     blurb:
-      'A great entry option for families — a balanced mix of steaks, roasts, and ground beef to fill the freezer.',
+      'A great entry option for families. A balanced mix of steaks, roasts, and ground beef to fill the freezer.',
   },
   {
     name: 'Half Beef',
@@ -79,7 +79,7 @@ export const beefShares = [
     name: 'Whole Beef',
     freezer: '~16 cubic feet of freezer space',
     blurb:
-      'Best value per pound — the full selection of cuts for big families, sharing partners, or serious home cooks.',
+      'Best value per pound. The full selection of cuts for big families, sharing partners, or serious home cooks.',
   },
 ]
 
@@ -92,7 +92,7 @@ export const beefReasons = [
   {
     title: 'Authenticity You Can Trust',
     blurb:
-      'Raised by multi-family Nebraska ranchers — including our partners at Argo Cattle — and source-verified back to our own pastures.',
+      'Raised by multi-family Nebraska ranchers, including our partners at Argo Cattle, and source-verified back to our own pastures.',
   },
   {
     title: 'Values You Can Feel',
@@ -103,13 +103,13 @@ export const beefReasons = [
 
 // Amanda's signature saying — the heart of the resilience story.
 export const amandaQuote = {
-  text: 'God can take anything that is broken and make it great again — all you need is faith.',
+  text: 'God can take anything that is broken and make it great again. All you need is faith.',
   attribution: 'Amanda Fass',
 }
 
 // "No weird stuff" promise triad from the live beef page.
 export const beefTriad = [
-  { title: 'Trust', blurb: 'Know exactly where your beef comes from — source-verified and traceable to our pastures.' },
+  { title: 'Trust', blurb: 'Know exactly where your beef comes from, source-verified and traceable to our pastures.' },
   { title: 'Connection', blurb: 'Every purchase supports a real Nebraska family doing things the right way.' },
   { title: 'Resilience', blurb: 'A story of faith and perseverance that flavors every single cut.' },
 ]
@@ -122,7 +122,7 @@ export const beefSteps = [
 ]
 
 export const feedPromises = [
-  'We will show up — rain or shine.',
+  'We will show up, rain or shine.',
   "We will treat your herd like it's our own.",
   'We will share what we know to help you grow.',
   'We will put relationships before sales.',
@@ -132,17 +132,17 @@ export const feedReasons = [
   {
     title: 'Custom Rations',
     blurb:
-      'Programs designed around your forage, genetics, and herd goals — not a one-size-fits-all bag off the shelf.',
+      'Programs designed around your forage, genetics, and herd goals, not a one-size-fits-all bag off the shelf.',
   },
   {
     title: 'Local & Family-Owned',
     blurb:
-      "When you call us, you won't get a sales pitch. We'll listen first — to your challenges, your goals, and your resources.",
+      "When you call us, you won't get a sales pitch. We'll listen first, to your challenges, your goals, and your resources.",
   },
   {
     title: 'Results You Can Measure',
     blurb:
-      'Better gains, healthier cattle, and stronger ROI — backed by ADM’s proven product lines and local support.',
+      'Better gains, healthier cattle, and stronger ROI, backed by ADM’s proven product lines and local support.',
   },
 ]
 
@@ -188,7 +188,7 @@ export const feedCatalog: { species: string; products: string[]; note?: string }
   },
   {
     species: 'Specialty & Wildlife',
-    note: 'Wildlife and specialty nutrition programs are available on request — from deer and game to other custom needs. Get in touch and we’ll build the right program for you.',
+    note: 'Wildlife and specialty nutrition programs are available on request, from deer and game to other custom needs. Get in touch and we’ll build the right program for you.',
     products: [],
   },
 ]
@@ -204,7 +204,7 @@ export const faqs = [
       { q: 'What cuts of beef do you offer?', a: 'We sell beef in quarter, half, and whole shares. Each includes a variety of steaks, roasts, and ground beef.' },
       { q: 'How do I place an order?', a: "Simply reserve your share online. You'll receive a notification with pickup details once your order is ready." },
       { q: 'Where do I pick up my beef?', a: 'All orders are processed through MK Meats in Unadilla, Nebraska. Customers are responsible for pickup directly from the locker.' },
-      { q: 'Do you ship beef?', a: 'Not yet — currently all orders are pickup only. We are exploring cold storage options for future shipping.' },
+      { q: 'Do you ship beef?', a: 'Not yet. Currently all orders are pickup only. We are exploring cold storage options for future shipping.' },
       { q: 'How is your beef raised?', a: 'Our cattle are grass-fed, grain-finished, and dry-aged for premium flavor and tenderness. Everything is raised locally in Southeast Nebraska.' },
       { q: 'How much freezer space do I need?', a: 'A quarter beef needs about 4 cubic feet, a half needs about 8 cubic feet, and a whole needs about 16 cubic feet.' },
       { q: 'Can I customize my order?', a: 'Yes! When you reserve, you can choose cut thickness, portion size, and packaging options through MK Meats.' },
@@ -231,7 +231,7 @@ export const faqs = [
 ]
 
 export const storyValues = [
-  { title: 'Faith', blurb: 'Everything we do is grounded in faith — it’s the foundation our family and our farm are built on.' },
+  { title: 'Faith', blurb: 'Everything we do is grounded in faith. It’s the foundation our family and our farm are built on.' },
   { title: 'Family', blurb: 'A multi-family operation that believes farming is a way to strengthen families and communities.' },
   { title: 'Community', blurb: 'We support local businesses like MK Meats and put relationships before sales, every time.' },
 ]

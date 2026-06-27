@@ -24,7 +24,7 @@ export default function FeedProducts() {
       <PageHero
         eyebrow="A & E Feeds · Product Catalog"
         title="ADM feed products"
-        intro="Proven ADM product lines plus custom rations tailored to your herd. Don't see what you need? Get in touch — we can source it and build a program around your goals."
+        intro="Proven ADM product lines plus custom rations tailored to your herd. Don't see what you need? Get in touch. We can source it and build a program around your goals."
         video="/videos/feed-products.mp4"
         poster="/images/poster-feed-products.jpg"
       >
@@ -33,7 +33,7 @@ export default function FeedProducts() {
         </Button>
       </PageHero>
 
-      <BrandLockup logo={brands.feed.logo} alt="A & E Feeds LLC — Syracuse, NE" maxH="max-h-24" />
+      <BrandLockup logo={brands.feed.logo} alt="A & E Feeds LLC, Syracuse, NE" maxH="max-h-24" />
 
       {/* Intro strip — ADM product lineup */}
       <section className="bg-surface-dim py-14">
@@ -42,7 +42,7 @@ export default function FeedProducts() {
             <p className="eyebrow">Authorized ADM Dealer</p>
             <h2 className="mt-3 font-display text-headline-md text-ink">Full ADM lineup, local support</h2>
             <p className="mt-3 max-w-xl text-body-md text-on-surface-variant">
-              We carry ADM Animal Nutrition's proven product lines — minerals, supplements, complete
+              We carry ADM Animal Nutrition's proven product lines: minerals, supplements, complete
               feeds, and show rations. Browse by species below; every product can be paired with a
               custom ration and dependable, on-time delivery to your operation.
             </p>
@@ -50,7 +50,7 @@ export default function FeedProducts() {
           <div className="lift overflow-hidden rounded-xl border border-outline shadow-[0_24px_50px_-28px_rgba(34,31,24,0.45)]">
             <img
               src="/images/adm-dealer-banner.jpg"
-              alt="ADM Animal Nutrition feed products — GroStrong, ShowTec, AMPT"
+              alt="ADM Animal Nutrition feed products: GroStrong, ShowTec, AMPT"
               className="w-full"
               width={1249}
               height={406}

@@ -130,7 +130,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="Our Family of Companies"
             title="Two brands, one family farm"
-            intro="Whether you're stocking your freezer or feeding your herd, you're working with the same Nebraska family — and the same commitment to doing things the right way."
+            intro="Whether you're stocking your freezer or feeding your herd, you're working with the same Nebraska family, and the same commitment to doing things the right way."
           />
           <div className="reveal-group mt-12 grid gap-6 md:grid-cols-2">
             <BrandPanel
@@ -163,12 +163,12 @@ export default function Home() {
             </h2>
             <span className="hr-rule mx-auto mt-5 block w-14" />
             <p className="mt-6 text-body-lg text-white/80">
-              From our Nebraska pastures to your family's table — how we raise our cattle, the care
+              From our Nebraska pastures to your family's table: how we raise our cattle, the care
               behind Down Home Beef, and why relationships come before sales at A &amp; E Feeds.
             </p>
           </div>
           <div className="reveal mx-auto mt-12 max-w-5xl">
-            <VideoEmbed id="yYq5XxY9-rU" title="Fass Farms — Our Story" />
+            <VideoEmbed id="yYq5XxY9-rU" title="Fass Farms, Our Story" />
           </div>
           <div className="reveal mt-10 text-center">
             <Button href="/our-story" variant="gold">
@@ -196,7 +196,7 @@ export default function Home() {
               and producers across the Midwest.
             </p>
             <p className="mt-4 text-body-md text-on-surface-variant">
-              We believe in honesty, hard work, and caring for both people and animals — because
+              We believe in honesty, hard work, and caring for both people and animals, because
               farming is more than a business. It's a way to strengthen families and communities.
             </p>
             <div className="mt-8">
@@ -247,7 +247,7 @@ export default function Home() {
             From our Nebraska farm to your family
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-body-lg text-white/75">
-            Reserve a beef share, request a feed quote, or just say hello — we'd love to hear from
+            Reserve a beef share, request a feed quote, or just say hello. We'd love to hear from
             you.
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">

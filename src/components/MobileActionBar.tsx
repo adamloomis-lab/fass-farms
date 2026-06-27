@@ -1,34 +1,48 @@
 import { ShoppingBag, MapPin, Mail } from 'lucide-react'
 import { company, beefShopUrl } from '../data/site'
 
-// Sticky mobile action bar — Fass Farms has no public phone; the money action is
-// the beef shop, plus directions and email. Mobile only (hidden on lg+).
-const ACCENT = 'var(--color-gold)'
-const c = company as Record<string, any>
-const items = [
-  { href: beefShopUrl, label: 'Shop Beef', Icon: ShoppingBag, ext: true },
-  { href: c.mapsDir, label: 'Directions', Icon: MapPin, ext: true },
-  { href: c.emailHref, label: 'Email', Icon: Mail, ext: false },
-]
-
+// Elevated floating mobile action capsule. Fass Farms has no public phone, so
+// the money action is the beef shop (primary, gold glow), plus directions and
+// email as glassy secondary buttons. Mobile only (hidden on lg+).
 export default function MobileActionBar() {
   return (
     <nav
       aria-label="Quick actions"
-      className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-white/10 bg-black/92 backdrop-blur-md lg:hidden"
-      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+      className="fixed inset-x-0 bottom-0 z-40 px-4 lg:hidden"
+      style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 0.75rem)' }}
     >
-      {items.map(({ href, label, Icon, ext }) => (
+      <div className="mx-auto flex max-w-md items-stretch gap-2 rounded-2xl border border-white/10 bg-black/80 p-2 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.7)] backdrop-blur-xl">
         <a
-          key={label}
-          href={href}
-          {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-          className="flex flex-col items-center justify-center gap-1 py-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-white transition-opacity active:opacity-70"
+          href={company.mapsDir}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex flex-1 flex-col items-center justify-center gap-1 rounded-xl bg-white/5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-white transition-colors active:scale-95 active:bg-white/10"
         >
-          <Icon size={20} style={{ color: ACCENT }} aria-hidden="true" />
-          {label}
+          <MapPin size={19} className="text-gold-light" aria-hidden="true" />
+          Directions
         </a>
-      ))}
+        <a
+          href={company.emailHref}
+          className="flex flex-1 flex-col items-center justify-center gap-1 rounded-xl bg-white/5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-white transition-colors active:scale-95 active:bg-white/10"
+        >
+          <Mail size={19} className="text-gold-light" aria-hidden="true" />
+          Email
+        </a>
+        <a
+          href={beefShopUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group glow-pulse relative flex flex-[1.4] flex-col items-center justify-center gap-1 overflow-hidden rounded-xl bg-gold py-2.5 text-[11px] font-bold uppercase tracking-[0.1em] text-on-gold transition-transform active:scale-95"
+        >
+          <span
+            aria-hidden="true"
+            className="sheen-sweep pointer-events-none absolute inset-y-0 left-0 w-1/4 -skew-x-12 bg-white/40 blur-md"
+            style={{ transform: 'translateX(-130%) skewX(-12deg)' }}
+          />
+          <ShoppingBag size={19} aria-hidden="true" />
+          Shop Beef
+        </a>
+      </div>
     </nav>
   )
 }

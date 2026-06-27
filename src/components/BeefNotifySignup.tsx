@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import type { FormEvent } from 'react'
-import { Mail, Check } from 'lucide-react'
+import type { ChangeEvent, FormEvent } from 'react'
+import { Mail } from 'lucide-react'
+import { FloatField, SheenSubmit, SuccessCheck } from './FluidField'
 
 const encode = (data: Record<string, string>) =>
   Object.keys(data)
@@ -12,6 +13,11 @@ const encode = (data: Record<string, string>) =>
 export default function BeefNotifySignup() {
   const [sent, setSent] = useState(false)
   const [error, setError] = useState(false)
+  const [firstName, setFirstName] = useState('')
+  const [fields, setFields] = useState({ name: '', email: '' })
+
+  const update = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setFields((f) => ({ ...f, [e.target.name]: e.target.value }))
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -25,8 +31,10 @@ export default function BeefNotifySignup() {
         body: encode({ 'form-name': 'beef-notify', ...data }),
       })
       if (!res.ok) throw new Error()
+      setFirstName((fields.name.trim().split(/\s+/)[0] || '').replace(/[^\p{L}'-]/gu, ''))
       setSent(true)
       form.reset()
+      setFields({ name: '', email: '' })
     } catch {
       setError(true)
     }
@@ -52,10 +60,10 @@ export default function BeefNotifySignup() {
 
             {sent ? (
               <div className="flex flex-col items-center gap-3 rounded-lg border border-barn/30 bg-barn/5 px-6 py-8 text-center">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-barn text-white">
-                  <Check size={22} />
-                </span>
-                <p className="font-display text-headline-sm text-ink">You're on the list!</p>
+                <SuccessCheck color="#7c2117" />
+                <p className="font-display text-headline-sm text-ink">
+                  {firstName ? `You're on the list, ${firstName}!` : "You're on the list!"}
+                </p>
                 <p className="text-body-md text-on-surface-variant">
                   We'll be in touch the next time beef shares open.
                 </p>
@@ -75,34 +83,20 @@ export default function BeefNotifySignup() {
                     Don't fill this out: <input name="bot-field" />
                   </label>
                 </p>
-                <label htmlFor="beef-notify-name" className="sr-only">Your name (optional)</label>
-                <input
-                  id="beef-notify-name"
-                  className="w-full rounded border border-outline bg-background px-4 py-3.5 text-body-md text-ink placeholder:text-muted focus:border-barn focus:outline-none focus:ring-1 focus:ring-barn/40"
-                  type="text"
-                  name="name"
-                  placeholder="Your name (optional)"
+                <FloatField
+                  idPrefix="beef-notify" name="name" label="Your name (optional)" accent="barn"
+                  value={fields.name} onChange={update}
                 />
-                <label htmlFor="beef-notify-email" className="sr-only">Email address</label>
-                <input
-                  id="beef-notify-email"
-                  className="w-full rounded border border-outline bg-background px-4 py-3.5 text-body-md text-ink placeholder:text-muted focus:border-barn focus:outline-none focus:ring-1 focus:ring-barn/40"
-                  type="email"
-                  name="email"
-                  placeholder="Email address"
-                  required
+                <FloatField
+                  idPrefix="beef-notify" name="email" label="Email address" type="email" accent="barn"
+                  value={fields.email} onChange={update} required
                 />
                 {error && (
                   <p className="text-body-md text-error">
                     Hmm, something went wrong. Please try again in a moment.
                   </p>
                 )}
-                <button
-                  type="submit"
-                  className="w-full rounded bg-barn px-7 py-3.5 font-body text-[13px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-barn-dark"
-                >
-                  Notify Me When Shares Open
-                </button>
+                <SheenSubmit accent="barn">Notify Me When Shares Open</SheenSubmit>
               </form>
             )}
           </div>

@@ -1,22 +1,41 @@
 import { useState } from 'react'
-import type { FormEvent } from 'react'
-import { MapPin, Mail, Facebook, Youtube, Check } from 'lucide-react'
+import type { ChangeEvent, FormEvent } from 'react'
+import { MapPin, Mail, Facebook, Youtube, Beef, Wheat, HelpCircle } from 'lucide-react'
 import { company } from '../data/site'
+import { FloatField, IconCardSelect, SheenSubmit, SuccessCheck } from '../components/FluidField'
+import type { IconCardOption } from '../components/FluidField'
 
 const encode = (data: Record<string, string>) =>
   Object.keys(data)
     .map((k) => `${encodeURIComponent(k)}=${encodeURIComponent(data[k])}`)
     .join('&')
 
+const subjectOptions: IconCardOption[] = [
+  { value: 'Order Beef', label: 'Order Beef', Icon: Beef },
+  { value: 'Request Feed Pricing', label: 'Feed Pricing', Icon: Wheat },
+  { value: 'General Question', label: 'General', Icon: HelpCircle },
+]
+
 export default function Contact() {
   const [sent, setSent] = useState(false)
   const [error, setError] = useState(false)
+  const [firstName, setFirstName] = useState('')
+  const [form, setForm] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    subject: 'Order Beef',
+    message: '',
+  })
+
+  const update = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setError(false)
-    const form = e.currentTarget
-    const data = Object.fromEntries(new FormData(form) as never) as Record<string, string>
+    const el = e.currentTarget
+    const data = Object.fromEntries(new FormData(el) as never) as Record<string, string>
     try {
       const res = await fetch('/', {
         method: 'POST',
@@ -24,15 +43,14 @@ export default function Contact() {
         body: encode({ 'form-name': 'contact', ...data }),
       })
       if (!res.ok) throw new Error()
+      setFirstName((form.name.trim().split(/\s+/)[0] || '').replace(/[^\p{L}'-]/gu, ''))
       setSent(true)
-      form.reset()
+      el.reset()
+      setForm({ name: '', phone: '', email: '', subject: 'Order Beef', message: '' })
     } catch {
       setError(true)
     }
   }
-
-  const field =
-    'w-full rounded border border-outline bg-surface px-4 py-3.5 text-body-md text-ink placeholder:text-muted focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold/40'
 
   return (
     <>
@@ -123,13 +141,20 @@ export default function Contact() {
 
               {sent ? (
                 <div className="mt-8 flex flex-col items-center gap-4 rounded-lg border border-gold/40 bg-gold/5 px-6 py-12 text-center">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gold text-on-gold">
-                    <Check size={28} />
-                  </span>
-                  <p className="font-display text-headline-sm text-ink">Thank you!</p>
-                  <p className="text-body-md text-on-surface-variant">
-                    Thanks for reaching out. We'll get back to you as soon as possible.
+                  <SuccessCheck />
+                  <p className="font-display text-headline-sm text-ink">
+                    {firstName ? `Thank You, ${firstName}!` : 'Thank You!'}
                   </p>
+                  <p className="max-w-sm text-body-md text-on-surface-variant">
+                    Your message is on its way to the farm. We'll get back to you as soon as we can,
+                    usually within a day or two.
+                  </p>
+                  <a
+                    href={company.emailHref}
+                    className="mt-2 inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-gold-dark hover:text-barn"
+                  >
+                    <Mail size={16} aria-hidden="true" /> Email us directly
+                  </a>
                 </div>
               ) : (
                 <form
@@ -141,50 +166,43 @@ export default function Contact() {
                   className="mt-7 space-y-4"
                 >
                   <input type="hidden" name="form-name" value="contact" />
+                  <input type="hidden" name="subject" value={form.subject} />
                   <p className="hidden">
                     <label>
                       Don't fill this out: <input name="bot-field" />
                     </label>
                   </p>
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="contact-name" className="sr-only">Name</label>
-                      <input id="contact-name" className={field} type="text" name="name" placeholder="Name" required />
-                    </div>
-                    <div>
-                      <label htmlFor="contact-phone" className="sr-only">Phone</label>
-                      <input id="contact-phone" className={field} type="tel" name="phone" placeholder="Phone" />
-                    </div>
+                    <FloatField
+                      idPrefix="contact" name="name" label="Name"
+                      value={form.name} onChange={update} required
+                    />
+                    <FloatField
+                      idPrefix="contact" name="phone" label="Phone" type="tel"
+                      value={form.phone} onChange={update}
+                    />
                   </div>
-                  <label htmlFor="contact-email" className="sr-only">Email</label>
-                  <input id="contact-email" className={field} type="email" name="email" placeholder="Email" required />
-                  <label htmlFor="contact-subject" className="sr-only">Subject</label>
-                  <select id="contact-subject" className={field} name="subject" defaultValue="Order Beef" required>
-                    <option value="Order Beef">Order Beef</option>
-                    <option value="Request Feed Pricing">Request Feed Pricing</option>
-                    <option value="General Question">General Question</option>
-                  </select>
-                  <label htmlFor="contact-message" className="sr-only">Message</label>
-                  <textarea
-                    id="contact-message"
-                    className={field}
-                    name="message"
-                    rows={5}
-                    placeholder="Tell us a little about what you need…"
-                    required
+                  <FloatField
+                    idPrefix="contact" name="email" label="Email" type="email"
+                    value={form.email} onChange={update} required
+                  />
+                  <IconCardSelect
+                    legend="What can we help with?"
+                    options={subjectOptions}
+                    value={form.subject}
+                    onChange={(v) => setForm((f) => ({ ...f, subject: v }))}
+                  />
+                  <FloatField
+                    idPrefix="contact" name="message" label="Tell us a little about what you need"
+                    value={form.message} onChange={update} textarea rows={5} required
                   />
                   {error && (
                     <p className="text-body-md text-error">
-                      Oops — there was an error sending your message. Please try again, or email us
+                      Oops, there was an error sending your message. Please try again, or email us
                       at {company.email}.
                     </p>
                   )}
-                  <button
-                    type="submit"
-                    className="w-full rounded bg-gold px-8 py-4 font-body text-[13px] font-semibold uppercase tracking-[0.16em] text-on-gold transition-colors hover:bg-gold-dark hover:text-white"
-                  >
-                    Send Message
-                  </button>
+                  <SheenSubmit>Send Message</SheenSubmit>
                 </form>
               )}
             </div>

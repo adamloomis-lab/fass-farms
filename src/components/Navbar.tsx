@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'wouter'
-import { Menu, X } from 'lucide-react'
+import { Menu } from 'lucide-react'
 import Logo from './Logo'
+import MobileMenu from './MobileMenu'
 import { useScrolled } from '../hooks/useScrolled'
 
 const links = [
@@ -54,36 +55,16 @@ export default function Navbar() {
 
         <button
           type="button"
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => setOpen(true)}
           className="text-ink xl:hidden"
-          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-label="Open menu"
           aria-expanded={open}
         >
-          {open ? <X size={28} /> : <Menu size={28} />}
+          <Menu size={28} />
         </button>
       </nav>
 
-      {open && (
-        <div className="border-t border-outline-variant bg-background xl:hidden">
-          <div className="container-x flex flex-col gap-1 py-5">
-            {links.map((l) => {
-              const active = l.href === location
-              return (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className={`rounded px-2 py-3 font-body text-sm font-medium ${
-                    active ? 'text-gold-dark' : 'text-on-surface'
-                  } hover:bg-surface-container`}
-                >
-                  {l.label}
-                </Link>
-              )
-            })}
-          </div>
-        </div>
-      )}
+      <MobileMenu open={open} onClose={() => setOpen(false)} />
     </header>
   )
 }

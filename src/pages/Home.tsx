@@ -65,7 +65,7 @@ export default function Home() {
   return (
     <>
       {/* Hero — cattle-pasture video background */}
-      <section className="relative flex min-h-[80vh] items-center justify-center overflow-hidden">
+      <section id="hero" className="relative flex min-h-[80vh] items-center justify-center overflow-hidden">
         <video
           className="absolute inset-0 h-full w-full object-cover"
           autoPlay={!reducedMotion}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, useLocation } from 'wouter'
 import { X, Mail, MapPin, ShoppingBag, ArrowRight, Facebook, Youtube } from 'lucide-react'
 import { company, beefShopUrl } from '../data/site'
@@ -28,13 +29,19 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
   useEffect(() => {
     if (open) {
       document.body.style.overflow = 'hidden'
-      const id = requestAnimationFrame(() => setShown(true))
+      // Double rAF so the panel paints in its off-screen state before we
+      // flip `shown`, guaranteeing the transform transition actually runs.
+      let raf2 = 0
+      const raf1 = requestAnimationFrame(() => {
+        raf2 = requestAnimationFrame(() => setShown(true))
+      })
       const onKey = (e: KeyboardEvent) => {
         if (e.key === 'Escape') onClose()
       }
       window.addEventListener('keydown', onKey)
       return () => {
-        cancelAnimationFrame(id)
+        cancelAnimationFrame(raf1)
+        cancelAnimationFrame(raf2)
         document.body.style.overflow = ''
         window.removeEventListener('keydown', onKey)
       }
@@ -44,8 +51,15 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
   }, [open, onClose])
 
   if (!open) return null
+  // SSR guard — document only exists in the browser.
+  if (typeof document === 'undefined') return null
 
-  return (
+  // IMPORTANT: render at document.body via portal so the panel's fixed
+  // positioning escapes the header's containing block. The header uses
+  // `backdrop-filter` (backdrop-blur) which makes it a containing block for
+  // fixed descendants — that's why the menu was clipping to the header strip
+  // before this portal was added.
+  return createPortal(
     <div
       className="fixed inset-0 z-[60] xl:hidden"
       role="dialog"
@@ -97,9 +111,9 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
                   key={l.href}
                   href={l.href}
                   onClick={onClose}
-                  className={`group flex items-center justify-between border-b border-white/10 py-4 font-display text-headline-sm uppercase transition-all duration-500 hover:text-gold-light ${
+                  className={`group flex items-center justify-between border-b border-white/10 py-4 font-display text-headline-sm uppercase transition-transform duration-500 motion-reduce:transition-none hover:text-gold-light ${
                     active ? 'text-gold-light' : 'text-white/90'
-                  } ${shown ? 'translate-x-0 opacity-100' : 'translate-x-6 opacity-0'}`}
+                  } ${shown ? 'translate-x-0' : 'translate-x-6'}`}
                   style={{ transitionDelay: `${120 + i * 60}ms` }}
                 >
                   {l.label}
@@ -114,8 +128,8 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
           </nav>
 
           <div
-            className={`mt-8 flex flex-col gap-3 transition-all duration-500 ${
-              shown ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+            className={`mt-8 flex flex-col gap-3 transition-transform duration-500 motion-reduce:transition-none ${
+              shown ? 'translate-y-0' : 'translate-y-4'
             }`}
             style={{ transitionDelay: `${120 + links.length * 60 + 60}ms` }}
           >
@@ -171,6 +185,7 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
